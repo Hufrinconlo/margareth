@@ -368,9 +368,18 @@ server <- function(input, output, session) {
   })
 
   output$t_grupos <- renderDT({
-    link_table(dat()$grupos,
+    # groups$sum_papers is a precomputed all-time total, so it ignored the year
+    # slider while every other number on screen honoured it. It equals the
+    # articulos count per group exactly, so recount from the filtered set and
+    # name the column for what it now holds.
+    d <- dat()$grupos |>
+      select(-any_of("sum_papers")) |>
+      left_join(art_f() |> count(grupo, name = "articulos"), by = "grupo") |>
+      mutate(articulos = coalesce(articulos, 0L))
+
+    link_table(d,
                cols = c("grupo", "clasificacion", "lider", "ciudad",
-                        "fecha_creacion", "area_conocimiento_1", "sum_papers"),
+                        "fecha_creacion", "area_conocimiento_1", "articulos"),
                url_col = "url.x", page_len = 10)
   })
 
