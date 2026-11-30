@@ -54,16 +54,44 @@ Two, both abort publishing:
   into getwd(), so the in-memory strip can be correct while the published file
   is not. That is exactly what happened on 2026-09-08.
 
+## Personal data — decisions, not defaults
+The `data` branch is public, so everything in the artifact is published, and
+the Datos tab now renders every column of every sheet. Each call below was
+made deliberately; revisit them as decisions rather than re-deriving them.
+
+- **Researcher emails — STRIPPED.** Decided 2026-09-08, after they were
+  published by accident. The PII gate enforces it on every run.
+- **Researcher CvLAC urls — PUBLISHED.** Decided 2026-09-11: useful, and
+  already public on GrupLAC.
+- **Third-party names — PUBLISHED.** Decided 2026-11-30. Covers
+  `trabajos_dirigidos$estudiante` (106 student names, beside
+  `programa_academico` and `institucion`) and `jurado$Nombre_del_Orientado`.
+  Rationale: supervision and thesis authorship are academic record and are
+  normally attributed.
+  What this commits to, so a future reader does not have to work it out:
+  these people did not choose to appear — they are here as a byproduct of a
+  supervisor's record — and the gate matches emails only, so nothing enforces
+  this either way. If someone exercises their Ley 1581 right to removal, a
+  later commit does NOT erase them: add the column to PII_COLS, then delete
+  and recreate the branch, as on 2026-09-08.
+
+## Deployment
+Live at https://hugorl.shinyapps.io/margaret/ (hugorl, appId 17878520).
+Credentials are stored outside the repo in ~/.config/R/rsconnect/.
+Deploy from a container on the pinned snapshot, never a bare machine —
+rsconnect records whatever package versions the deploying host happens to
+have, which is the drift the base-image pin exists to prevent:
+
+    docker run --rm -v "$PWD":/work \
+      -v ~/.config/R/rsconnect:/root/.config/R/rsconnect \
+      margaret-deploy:latest \
+      Rscript -e 'rsconnect::deployApp("/work/app", appName="margaret",
+                  account="hugorl", forceUpdate=TRUE)'
+
+shinyapps.io serves a frozen bundle: pushing to GitHub changes nothing there,
+only a redeploy does. Data is different — the running app reads the `data`
+branch at runtime, so a new ETL artifact appears with no redeploy.
+
 ## Open items
-- The `data` branch holds a MANUAL republish (2026-09-11) of the 2026-09-08
-  scrape, cleaned to pass the gate — not a fresh scrape. The branch was deleted
-  by hand on 2026-09-08 after it published researcher emails. Minciencias has
-  been unreachable since 2026-09-10; the next green ETL replaces this.
-- Researcher CvLAC urls in res[[2]] are published deliberately, not an
-  oversight. Decided 2026-09-11: they are useful and already public.
-- Deploy to shinyapps.io (app exists: hugorl/margaret, appId 17878520).
-  Deploy from a container on the pinned snapshot, never a bare machine —
-  rsconnect records whatever package versions the deploying host happens to
-  have, which is the drift the base-image pin exists to prevent.
 - Parked: OECD `Áreas de actuación` from CvLAC row 16 (cache HTML in the
   GET shim, parse offline); service portfolio taxonomy
