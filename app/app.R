@@ -134,30 +134,76 @@ AUTHOR_SHEETS <- list(
   jurado             = c(author = "Autores",       title = "Titulo")
 )
 
-works_of <- function(prod, person) {
-  key <- norm_name(person)
+# One pass over every author mention, built once per session rather than per
+# researcher: exploding ~1,150 mentions is far cheaper than scanning five
+# sheets 133 times, and the topic column needs all researchers at once anyway.
+build_works_index <- function(prod, people) {
+  keys <- norm_name(people)
   rows <- lapply(names(AUTHOR_SHEETS), function(n) {
     sp <- AUTHOR_SHEETS[[n]]
     d  <- prod[[n]]
     if (is.null(d) || !is.data.frame(d) || !nrow(d)) return(NULL)
     if (!all(c(sp[["author"]], sp[["title"]]) %in% names(d))) return(NULL)
 
-    hit <- vapply(strsplit(as.character(d[[sp[["author"]]]]), ","), function(p) {
-      length(p) > 0 && key %in% norm_name(p)
-    }, logical(1))
-    if (!any(hit)) return(NULL)
+    y    <- sheet_years(d)
+    ano  <- if (is.null(y)) rep(NA_integer_, nrow(d)) else as.integer(y)
+    titl <- as.character(d[[sp[["title"]]]])
+    url  <- if ("DOI" %in% names(d)) doi_url(d$DOI) else rep(NA_character_, nrow(d))
+    auth <- strsplit(as.character(d[[sp[["author"]]]]), ",")
 
-    y <- sheet_years(d)
-    tibble::tibble(
-      tipo   = pretty_names(n),
-      ano    = if (is.null(y)) NA_integer_ else as.integer(y)[hit],
-      titulo = as.character(d[[sp[["title"]]]])[hit],
-      url    = if ("DOI" %in% names(d)) doi_url(d$DOI)[hit] else NA_character_
-    )
+    idx <- rep(seq_along(auth), lengths(auth))
+    who <- norm_name(unlist(auth, use.names = FALSE))
+    ok  <- who %in% keys
+    if (!any(ok)) return(NULL)
+
+    tibble::tibble(key = who[ok], tipo = pretty_names(n), ano = ano[idx][ok],
+                   titulo = titl[idx][ok], url = url[idx][ok])
   })
-  out <- dplyr::bind_rows(rows)
+  dplyr::bind_rows(rows)
+}
+
+works_of <- function(index, person) {
+  out <- index[index$key == norm_name(person), setdiff(names(index), "key"),
+               drop = FALSE]
   if (!nrow(out)) return(out)
   dplyr::arrange(out, dplyr::desc(ano), tipo)
+}
+
+# --- topics from titles -------------------------------------------------------
+# Titles are roughly half Spanish, half English, so both stop lists are needed
+# or the "topics" come out as "de la" and "of the".
+STOPWORDS <- c(
+  "de","la","el","los","las","un","una","unos","unas","y","o","en","con","sin",
+  "por","para","del","al","que","se","su","sus","es","son","como","mas","pero",
+  "entre","sobre","desde","hasta","este","esta","estos","estas","ese","esa",
+  "lo","le","les","ni","the","of","and","for","with","in","on","to","from","by",
+  "a","an","at","as","is","are","be","its","their","this","that","these","those",
+  "via","using","based","case","study","estudio","analisis","analysis","efecto",
+  "effect","nuevo","nueva","new","dos","tres","una","sus","research",
+  "investigacion","aplicacion","application","uso","use","entre")
+
+# Accent-stripped, lowercase, numbers and short words dropped. The stripping is
+# what lets a search for "bateria" match a title written "batería".
+title_terms <- function(titles) {
+  v <- tolower(paste(titles, collapse = " "))
+  v <- iconv(v, to = "ASCII//TRANSLIT"); if (is.na(v)) return(character())
+  w <- strsplit(gsub("[^a-z ]", " ", v), "\\s+")[[1]]
+  w[nchar(w) >= 4 & !w %in% STOPWORDS]
+}
+
+# Ranked by tf-idf across researchers, not raw count: frequency alone returns
+# "social", "colombia", "materials" for everyone, which identifies nobody.
+researcher_topics <- function(index, n_top = 8) {
+  if (!nrow(index)) return(list())
+  per <- split(index$titulo, index$key)
+  tf  <- lapply(per, function(t) table(title_terms(t)))
+  df  <- table(unlist(lapply(tf, names), use.names = FALSE))
+  idf <- log(length(tf) / as.numeric(df)); names(idf) <- names(df)
+  lapply(tf, function(cnt) {
+    if (!length(cnt)) return(character())
+    s <- as.numeric(cnt) * idf[names(cnt)]
+    names(cnt)[order(-s)][seq_len(min(n_top, length(cnt)))]
+  })
 }
 
 pie_of <- function(df, col, title) {
@@ -200,6 +246,9 @@ ui <- function(req) {
         #t_grupos tbody tr, #t_inv tbody tr { cursor: pointer; }
         .vb-link { cursor: pointer; }
         .vb-link:hover .small-box { filter: brightness(1.07); }
+        .tema-chip { display: inline-block; background: #eaf2f8; color: #21618c;
+          border-radius: 10px; padding: 1px 9px; margin: 0 4px 4px 0;
+          font-size: 12px; }
         .logo-home { cursor: pointer; }
         .logo-home:hover { text-decoration: underline; }
         /* Datos: the sheets are wide, and with the scrollbar at the foot of a
@@ -449,16 +498,51 @@ server <- function(input, output, session) {
              margin = list(l = 260))
   })
 
+  # Depends on dat() only, so it survives slider moves.
+  works_index <- reactive(build_works_index(dat()$prod, dat()$inv$integrantes))
+
+  # Topics come from the works inside the slider window, which makes the slider
+  # the recency dial: narrow it for current interests, widen it for a career.
+  topics <- reactive({
+    ix <- works_index()
+    ix <- ix[is.na(ix$ano) | (ix$ano >= yr()[1] & ix$ano <= yr()[2]), , drop = FALSE]
+    researcher_topics(ix)
+  })
+
   # The row click used to open the CvLAC directly; it now selects the person and
   # the panel offers that link, so one click can do both jobs.
   output$t_inv <- renderDT({
-    dat()$inv |>
+    tp   <- topics()
+    keys <- norm_name(dat()$inv$integrantes)
+    ix   <- works_index()
+    terms_by_key <- split(ix$titulo, ix$key)
+
+    d <- dat()$inv |>
       select(any_of(c("integrantes", "posgrade", "clasification"))) |>
-      datatable(rownames = FALSE, colnames = pretty_names(c("integrantes",
-                "posgrade", "clasification")),
-                selection = list(mode = "single", selected = NA),
-                options = list(pageLength = 15, scrollX = TRUE,
-                               scrollY = "50vh", scrollCollapse = TRUE))
+      mutate(
+        temas = vapply(keys, function(k) {
+          paste(tp[[k]] %||% character(), collapse = ", ")
+        }, character(1), USE.NAMES = FALSE),
+        # Every word from every title, accent-stripped. Hidden, but DataTables
+        # searches a column's data regardless of visibility -- so the box finds
+        # a term even when it is too rare to earn a place in the top eight.
+        # "battery" appears in 3 of one group's titles and loses on tf-idf, yet
+        # a search for it has to find them.
+        busqueda = vapply(keys, function(k) {
+          paste(unique(title_terms(terms_by_key[[k]] %||% character())),
+                collapse = " ")
+        }, character(1), USE.NAMES = FALSE)
+      )
+
+    datatable(d, rownames = FALSE,
+              colnames = c("Investigador", "Formación", "Categoría", "Temas",
+                           "busqueda"),
+              selection = list(mode = "single", selected = NA),
+              options = list(pageLength = 15, scrollX = TRUE,
+                             scrollY = "50vh", scrollCollapse = TRUE,
+                             columnDefs = list(
+                               list(visible = FALSE, targets = 4),
+                               list(width = "28%", targets = 3))))
   })
 
   sel_inv <- reactive({
@@ -472,7 +556,7 @@ server <- function(input, output, session) {
   # separately in the caption so the two numbers are explained.
   inv_works <- reactive({
     p <- sel_inv(); req(p)
-    w <- works_of(dat()$prod, p$integrantes[1])
+    w <- works_of(works_index(), p$integrantes[1])
     if (!nrow(w)) return(list(w = w, total = 0L, undated = 0L))
     keep <- is.na(w$ano) | (w$ano >= yr()[1] & w$ano <= yr()[2])
     list(w = w[keep, , drop = FALSE], total = nrow(w),
@@ -497,6 +581,16 @@ server <- function(input, output, session) {
             tags$a(href = p$url[1], target = "_blank", rel = "noopener noreferrer",
                    "Ver CvLAC completo")
         ),
+        local({
+          tm <- topics()[[norm_name(p$integrantes[1])]]
+          if (is.null(tm) || !length(tm)) return(NULL)
+          tags$div(
+            style = "margin-bottom:10px;",
+            tags$div(style = "color:#777; font-size:12px; margin-bottom:4px;",
+                     sprintf("Temas (%d-%d), por distintividad:", yr()[1], yr()[2])),
+            lapply(tm, function(t) tags$span(class = "tema-chip", t))
+          )
+        }),
         tags$p(style = "color:#777; font-size:12px; margin-bottom:8px;",
                if (x$total == 0) "Sin productos registrados en CvLAC."
                else sprintf("%d de %d obras (%d-%d)%s.", nrow(x$w), x$total,
