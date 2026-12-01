@@ -113,6 +113,53 @@ link_table <- function(df, cols, url_col, page_len, scroll_y = NULL) {
   )
 }
 
+# --- researcher -> their works ------------------------------------------------
+# `autores` and `integrantes` use the same convention ("JUAN PABLO HOYOS
+# SANCHEZ"), so exact matching on a normalised key is enough -- measured
+# 2026-09-11 against every researcher's own declared counts with no misses.
+# Names that do not match are external co-authors, which is correct.
+norm_name <- function(x) {
+  x <- toupper(trimws(as.character(x)))
+  x <- iconv(x, to = "ASCII//TRANSLIT"); x[is.na(x)] <- ""
+  gsub("\\s+", " ", trimws(gsub("[^A-Z ]", " ", x)))
+}
+
+# The five sheets that name an individual. proyectos and eventos_cientificos
+# record only a group, so they cannot appear in a personal list.
+AUTHOR_SHEETS <- list(
+  articulos          = c(author = "autores",       title = "titulo"),
+  capitulos          = c(author = "autores",       title = "titulo_capitulo"),
+  trabajos_dirigidos = c(author = "tutor_coautor", title = "titulo"),
+  libros             = c(author = "Autores",       title = "Titulo"),
+  jurado             = c(author = "Autores",       title = "Titulo")
+)
+
+works_of <- function(prod, person) {
+  key <- norm_name(person)
+  rows <- lapply(names(AUTHOR_SHEETS), function(n) {
+    sp <- AUTHOR_SHEETS[[n]]
+    d  <- prod[[n]]
+    if (is.null(d) || !is.data.frame(d) || !nrow(d)) return(NULL)
+    if (!all(c(sp[["author"]], sp[["title"]]) %in% names(d))) return(NULL)
+
+    hit <- vapply(strsplit(as.character(d[[sp[["author"]]]]), ","), function(p) {
+      length(p) > 0 && key %in% norm_name(p)
+    }, logical(1))
+    if (!any(hit)) return(NULL)
+
+    y <- sheet_years(d)
+    tibble::tibble(
+      tipo   = pretty_names(n),
+      ano    = if (is.null(y)) NA_integer_ else as.integer(y)[hit],
+      titulo = as.character(d[[sp[["title"]]]])[hit],
+      url    = if ("DOI" %in% names(d)) doi_url(d$DOI)[hit] else NA_character_
+    )
+  })
+  out <- dplyr::bind_rows(rows)
+  if (!nrow(out)) return(out)
+  dplyr::arrange(out, dplyr::desc(ano), tipo)
+}
+
 pie_of <- function(df, col, title) {
   tab <- df |> count(.data[[col]], name = "n") |> arrange(desc(n))
   plot_ly(tab, labels = ~.data[[col]], values = ~n, type = "pie",
@@ -206,7 +253,13 @@ ui <- function(req) {
 
         tabItem("inv",
           fluidRow(box(plotlyOutput("p_inv_grupo", height = 420), width = 12)),
-          fluidRow(box(DTOutput("t_inv"), width = 12))
+          fluidRow(
+            box(title = "Investigadores", width = 5,
+                tags$p(style = "color:#777; font-size:12px; margin-bottom:8px;",
+                       "Clic en un investigador para ver su producción."),
+                DTOutput("t_inv")),
+            uiOutput("inv_panel")
+          )
         ),
 
         tabItem("datos",
@@ -396,11 +449,70 @@ server <- function(input, output, session) {
              margin = list(l = 260))
   })
 
+  # The row click used to open the CvLAC directly; it now selects the person and
+  # the panel offers that link, so one click can do both jobs.
   output$t_inv <- renderDT({
-    link_table(dat()$inv,
-               cols = c("integrantes", "posgrade", "clasification",
-                        "vinculacion", "grupo"),
-               url_col = "url", page_len = 15)
+    dat()$inv |>
+      select(any_of(c("integrantes", "posgrade", "clasification"))) |>
+      datatable(rownames = FALSE, colnames = pretty_names(c("integrantes",
+                "posgrade", "clasification")),
+                selection = list(mode = "single", selected = NA),
+                options = list(pageLength = 15, scrollX = TRUE,
+                               scrollY = "50vh", scrollCollapse = TRUE))
+  })
+
+  sel_inv <- reactive({
+    i <- input$t_inv_rows_selected
+    if (!length(i)) return(NULL)
+    dat()$inv[i, , drop = FALSE]
+  })
+
+  # Works whose year is known are filtered like everything else; works whose
+  # year did not parse are kept rather than silently dropped, and counted
+  # separately in the caption so the two numbers are explained.
+  inv_works <- reactive({
+    p <- sel_inv(); req(p)
+    w <- works_of(dat()$prod, p$integrantes[1])
+    if (!nrow(w)) return(list(w = w, total = 0L, undated = 0L))
+    keep <- is.na(w$ano) | (w$ano >= yr()[1] & w$ano <= yr()[2])
+    list(w = w[keep, , drop = FALSE], total = nrow(w),
+         undated = sum(is.na(w$ano[keep])))
+  })
+
+  output$inv_panel <- renderUI({
+    p <- sel_inv()
+    if (is.null(p)) return(NULL)
+    x <- inv_works()
+    fld <- function(label, value) {
+      if (is.null(value) || is.na(value) || !nzchar(as.character(value))) return(NULL)
+      tags$div(tags$strong(paste0(label, ": ")), as.character(value))
+    }
+    box(width = 7, title = p$integrantes[1],
+        tags$div(style = "font-size:13px; line-height:1.6; margin-bottom:10px;",
+          fld("Formación", p$posgrade[1]),
+          fld("Categoría", p$clasification[1]),
+          fld("Vinculación", p$vinculacion[1]),
+          fld("Grupo", p$grupo[1]),
+          if (!is.na(p$url[1]) && nzchar(p$url[1]))
+            tags$a(href = p$url[1], target = "_blank", rel = "noopener noreferrer",
+                   "Ver CvLAC completo")
+        ),
+        tags$p(style = "color:#777; font-size:12px; margin-bottom:8px;",
+               if (x$total == 0) "Sin productos registrados en CvLAC."
+               else sprintf("%d de %d obras (%d-%d)%s.", nrow(x$w), x$total,
+                            yr()[1], yr()[2],
+                            if (x$undated) sprintf(", %d sin año", x$undated) else "")),
+        if (x$total > 0) DTOutput("t_works")
+    )
+  })
+
+  output$t_works <- renderDT({
+    x <- inv_works()
+    validate(need(nrow(x$w) > 0,
+      sprintf("Ningún producto entre %d y %d. Ajuste el rango de años.",
+              yr()[1], yr()[2])))
+    link_table(x$w, cols = c("tipo", "ano", "titulo"), url_col = "url",
+               page_len = 10, scroll_y = "40vh")
   })
 
   # The highlight is the selection: it marks which category is on show, and
