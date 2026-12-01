@@ -24,11 +24,27 @@ suppressPackageStartupMessages({
 
 source("app/works.R")
 
-MODEL     <- "claude-opus-5-5"
+MODEL     <- Sys.getenv("TAG_MODEL", "claude-opus-5-5")
 OUT_DIR   <- Sys.getenv("OUT_DIR", "output")
 OUT_FILE  <- file.path(OUT_DIR, "topics.json")
 DATA_BASE <- "https://raw.githubusercontent.com/Hufrinconlo/margareth/data/"
 MAX_TRIES <- 3L
+
+# Spend controls. This calls a paid API, so a run has to be bounded on purpose:
+#   TAG_LIMIT=1            stop after one researcher (measure before committing)
+#   TAG_ONLY="VELASCO"     only researchers whose name matches this regex
+TAG_LIMIT <- suppressWarnings(as.integer(Sys.getenv("TAG_LIMIT", "")))
+if (is.na(TAG_LIMIT)) TAG_LIMIT <- .Machine$integer.max
+TAG_ONLY  <- Sys.getenv("TAG_ONLY", "")
+
+# USD per million tokens, for the run's cost report.
+PRICES <- list(
+  "claude-opus-5-5" = c(in_ = 4,  out = 20),
+  "claude-opus-5"   = c(in_ = 5,  out = 25),
+  "claude-sonnet-5-5" = c(in_ = 2, out = 10),
+  "claude-haiku-4-5"  = c(in_ = 1, out = 5)
+)
+usage <- c(in_ = 0, out = 0)
 
 key <- Sys.getenv("ANTHROPIC_API_KEY")
 if (!nzchar(key)) stop("ANTHROPIC_API_KEY is not set", call. = FALSE)
@@ -116,6 +132,10 @@ ask <- function(titles) {
     }
 
     out <- content(r, as = "parsed", type = "application/json")
+    if (!is.null(out$usage)) {
+      usage["in_"] <<- usage["in_"] + (out$usage$input_tokens  %||% 0)
+      usage["out"] <<- usage["out"] + (out$usage$output_tokens %||% 0)
+    }
     if (identical(out$stop_reason, "refusal")) {
       warning("refused: ", out$stop_details$category, call. = FALSE)
       return(NULL)
@@ -136,7 +156,10 @@ ask <- function(titles) {
 # --- tag ---------------------------------------------------------------------
 tags <- list(); reused <- 0L; tagged <- 0L; failed <- character()
 
-for (k in names(by_key)) {
+candidates <- names(by_key)
+if (nzchar(TAG_ONLY)) candidates <- grep(TAG_ONLY, candidates, value = TRUE)
+
+for (k in candidates) {
   titles <- unique(by_key[[k]])
   titles <- titles[!is.na(titles) & nzchar(titles)]
   if (!length(titles)) next
@@ -145,6 +168,10 @@ for (k in names(by_key)) {
   old <- prev$tags[[k]]
   if (!is.null(old) && identical(old$hash, h)) {
     tags[[k]] <- old; reused <- reused + 1L; next
+  }
+  if (tagged >= TAG_LIMIT) {
+    message("  TAG_LIMIT reached (", TAG_LIMIT, ") - stopping before ", k)
+    break
   }
 
   message(sprintf("  [%d/%d] %s (%d titles)",
@@ -167,3 +194,14 @@ write(toJSON(list(
 message("\ntagged ", tagged, " | reused ", reused, " | failed ", length(failed))
 if (length(failed)) message("failed: ", paste(failed, collapse = "; "))
 message("wrote ", OUT_FILE)
+
+# --- what this run cost ------------------------------------------------------
+pr <- PRICES[[MODEL]]
+if (!is.null(pr) && tagged > 0) {
+  cost <- usage[["in_"]] / 1e6 * pr[["in_"]] + usage[["out"]] / 1e6 * pr[["out"]]
+  message(sprintf(
+    "\n%s | %d call(s) | %d in + %d out tokens | $%.4f (avg $%.4f/researcher)",
+    MODEL, tagged, usage[["in_"]], usage[["out"]], cost, cost / tagged))
+  message(sprintf("projected for all %d with works: $%.2f",
+                  length(by_key), cost / tagged * length(by_key)))
+}
