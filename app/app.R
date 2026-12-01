@@ -18,39 +18,8 @@ library(tidyr)
 library(plotly)
 library(DT)
 
+source("works.R")      # shared with etl/tag_topics.R
 source("load_data.R")
-
-YEAR_MIN <- 1950L
-YEAR_MAX <- 2100L
-
-# Sheets disagree on how they record a year: `ano`, `Ano`, or only a start date
-# ("fecha_inicio"/"desde"), whose values carry a leading space. Candidates are
-# tried in order and the first that parses for most rows wins, so a column that
-# holds something else entirely -- regulaciones_normas$ano is "Colombia" -- does
-# not win and filter every row away. NULL means the sheet has no usable year, so
-# callers show everything and say "todos los años" rather than filtering on NAs.
-sheet_years <- function(s) {
-  nm <- names(s)
-  for (cl in c(nm[tolower(nm) == "ano"],
-               nm[tolower(nm) %in% c("fecha_inicio", "desde")])) {
-    y <- suppressWarnings(as.integer(substr(trimws(as.character(s[[cl]])), 1, 4)))
-    ok <- !is.na(y) & y > YEAR_MIN & y < YEAR_MAX
-    if (sum(ok) >= nrow(s) * 0.8) return(ifelse(ok, y, NA_integer_))
-  }
-  NULL
-}
-
-# A DOI is stored bare ("10.1000/xyz"), but the column also holds resolver URLs,
-# "DOI:" labels and non-values like "No aplica". Anything that is not a DOI after
-# cleaning returns NA, so the row simply does not open and the caption's count
-# matches what is actually clickable.
-doi_url <- function(x) {
-  v <- trimws(as.character(x))
-  v <- sub("^doi\\s*:\\s*", "", v, perl = TRUE, ignore.case = TRUE)
-  v <- trimws(sub("^https?://(dx\\.)?doi\\.org/", "", v, perl = TRUE,
-                  ignore.case = TRUE))
-  ifelse(grepl("^10\\.\\S+/\\S+", v), paste0("https://doi.org/", v), NA_character_)
-}
 
 count_sheet <- function(prod, name, yr) {
   s <- prod[[name]]
@@ -69,10 +38,6 @@ sheet_box <- function(prod, name, label, yr, icon_name) {
   valueBox(r$value,
            if (is.null(r$note)) label else paste0(label, " (", r$note, ")"),
            icon = icon(icon_name), color = "blue")
-}
-
-pretty_names <- function(x) {
-  sub("^(.)", "\\U\\1", gsub("_", " ", x), perl = TRUE)
 }
 
 # A product box that doubles as a link into its own records on the Datos tab.
@@ -117,94 +82,6 @@ link_table <- function(df, cols, url_col, page_len, scroll_y = NULL) {
 # `autores` and `integrantes` use the same convention ("JUAN PABLO HOYOS
 # SANCHEZ"), so exact matching on a normalised key is enough -- measured
 # 2026-09-11 against every researcher's own declared counts with no misses.
-# Names that do not match are external co-authors, which is correct.
-norm_name <- function(x) {
-  x <- toupper(trimws(as.character(x)))
-  x <- iconv(x, to = "ASCII//TRANSLIT"); x[is.na(x)] <- ""
-  gsub("\\s+", " ", trimws(gsub("[^A-Z ]", " ", x)))
-}
-
-# The five sheets that name an individual. proyectos and eventos_cientificos
-# record only a group, so they cannot appear in a personal list.
-AUTHOR_SHEETS <- list(
-  articulos          = c(author = "autores",       title = "titulo"),
-  capitulos          = c(author = "autores",       title = "titulo_capitulo"),
-  trabajos_dirigidos = c(author = "tutor_coautor", title = "titulo"),
-  libros             = c(author = "Autores",       title = "Titulo"),
-  jurado             = c(author = "Autores",       title = "Titulo")
-)
-
-# One pass over every author mention, built once per session rather than per
-# researcher: exploding ~1,150 mentions is far cheaper than scanning five
-# sheets 133 times, and the topic column needs all researchers at once anyway.
-build_works_index <- function(prod, people) {
-  keys <- norm_name(people)
-  rows <- lapply(names(AUTHOR_SHEETS), function(n) {
-    sp <- AUTHOR_SHEETS[[n]]
-    d  <- prod[[n]]
-    if (is.null(d) || !is.data.frame(d) || !nrow(d)) return(NULL)
-    if (!all(c(sp[["author"]], sp[["title"]]) %in% names(d))) return(NULL)
-
-    y    <- sheet_years(d)
-    ano  <- if (is.null(y)) rep(NA_integer_, nrow(d)) else as.integer(y)
-    titl <- as.character(d[[sp[["title"]]]])
-    url  <- if ("DOI" %in% names(d)) doi_url(d$DOI) else rep(NA_character_, nrow(d))
-    auth <- strsplit(as.character(d[[sp[["author"]]]]), ",")
-
-    idx <- rep(seq_along(auth), lengths(auth))
-    who <- norm_name(unlist(auth, use.names = FALSE))
-    ok  <- who %in% keys
-    if (!any(ok)) return(NULL)
-
-    tibble::tibble(key = who[ok], tipo = pretty_names(n), ano = ano[idx][ok],
-                   titulo = titl[idx][ok], url = url[idx][ok])
-  })
-  dplyr::bind_rows(rows)
-}
-
-works_of <- function(index, person) {
-  out <- index[index$key == norm_name(person), setdiff(names(index), "key"),
-               drop = FALSE]
-  if (!nrow(out)) return(out)
-  dplyr::arrange(out, dplyr::desc(ano), tipo)
-}
-
-# --- topics from titles -------------------------------------------------------
-# Titles are roughly half Spanish, half English, so both stop lists are needed
-# or the "topics" come out as "de la" and "of the".
-STOPWORDS <- c(
-  "de","la","el","los","las","un","una","unos","unas","y","o","en","con","sin",
-  "por","para","del","al","que","se","su","sus","es","son","como","mas","pero",
-  "entre","sobre","desde","hasta","este","esta","estos","estas","ese","esa",
-  "lo","le","les","ni","the","of","and","for","with","in","on","to","from","by",
-  "a","an","at","as","is","are","be","its","their","this","that","these","those",
-  "via","using","based","case","study","estudio","analisis","analysis","efecto",
-  "effect","nuevo","nueva","new","dos","tres","una","sus","research",
-  "investigacion","aplicacion","application","uso","use","entre")
-
-# Accent-stripped, lowercase, numbers and short words dropped. The stripping is
-# what lets a search for "bateria" match a title written "batería".
-title_terms <- function(titles) {
-  v <- tolower(paste(titles, collapse = " "))
-  v <- iconv(v, to = "ASCII//TRANSLIT"); if (is.na(v)) return(character())
-  w <- strsplit(gsub("[^a-z ]", " ", v), "\\s+")[[1]]
-  w[nchar(w) >= 4 & !w %in% STOPWORDS]
-}
-
-# Ranked by tf-idf across researchers, not raw count: frequency alone returns
-# "social", "colombia", "materials" for everyone, which identifies nobody.
-researcher_topics <- function(index, n_top = 8) {
-  if (!nrow(index)) return(list())
-  per <- split(index$titulo, index$key)
-  tf  <- lapply(per, function(t) table(title_terms(t)))
-  df  <- table(unlist(lapply(tf, names), use.names = FALSE))
-  idf <- log(length(tf) / as.numeric(df)); names(idf) <- names(df)
-  lapply(tf, function(cnt) {
-    if (!length(cnt)) return(character())
-    s <- as.numeric(cnt) * idf[names(cnt)]
-    names(cnt)[order(-s)][seq_len(min(n_top, length(cnt)))]
-  })
-}
 
 pie_of <- function(df, col, title) {
   tab <- df |> count(.data[[col]], name = "n") |> arrange(desc(n))
@@ -249,6 +126,8 @@ ui <- function(req) {
         .tema-chip { display: inline-block; background: #eaf2f8; color: #21618c;
           border-radius: 10px; padding: 1px 9px; margin: 0 4px 4px 0;
           font-size: 12px; }
+        .tema-mid   { background: #e8f6ef; color: #1e8449; }
+        .tema-broad { background: #f4ecf7; color: #76448a; }
         .logo-home { cursor: pointer; }
         .logo-home:hover { text-decoration: underline; }
         /* Datos: the sheets are wide, and with the scrollbar at the foot of a
@@ -509,6 +388,17 @@ server <- function(input, output, session) {
     researcher_topics(ix)
   })
 
+  # AI tags, when etl/tag_topics.R has published them. Unlike extracted terms
+  # these carry both languages and broader levels, which is what lets a search
+  # for "energia" reach someone whose titles only ever say "Li-ion batteries".
+  ai_tags <- reactive(load_topics()$tags)
+
+  ai_tags_for <- function(key, levels = c("especifico", "medio", "amplio")) {
+    t <- ai_tags()[[key]]
+    if (is.null(t)) return(character())
+    unique(unlist(lapply(levels, function(l) as.character(unlist(t[[l]])))))
+  }
+
   # The row click used to open the CvLAC directly; it now selects the person and
   # the panel offers that link, so one click can do both jobs.
   output$t_inv <- renderDT({
@@ -520,8 +410,12 @@ server <- function(input, output, session) {
     d <- dat()$inv |>
       select(any_of(c("integrantes", "posgrade", "clasification"))) |>
       mutate(
+        # Prefer the AI tags when present: they read as topics rather than as
+        # whichever words happened to survive tf-idf.
         temas = vapply(keys, function(k) {
-          paste(tp[[k]] %||% character(), collapse = ", ")
+          ai <- ai_tags_for(k, c("especifico", "medio"))
+          paste(if (length(ai)) head(ai, 8) else tp[[k]] %||% character(),
+                collapse = ", ")
         }, character(1), USE.NAMES = FALSE),
         # Every word from every title, accent-stripped. Hidden, but DataTables
         # searches a column's data regardless of visibility -- so the box finds
@@ -529,7 +423,8 @@ server <- function(input, output, session) {
         # "battery" appears in 3 of one group's titles and loses on tf-idf, yet
         # a search for it has to find them.
         busqueda = vapply(keys, function(k) {
-          paste(unique(title_terms(terms_by_key[[k]] %||% character())),
+          paste(c(unique(title_terms(terms_by_key[[k]] %||% character())),
+                  ai_tags_for(k)),
                 collapse = " ")
         }, character(1), USE.NAMES = FALSE)
       )
@@ -582,14 +477,31 @@ server <- function(input, output, session) {
                    "Ver CvLAC completo")
         ),
         local({
-          tm <- topics()[[norm_name(p$integrantes[1])]]
+          k  <- norm_name(p$integrantes[1])
+          ai <- ai_tags()[[k]]
+          if (!is.null(ai)) {
+            lvl <- function(name, label, cls) {
+              v <- as.character(unlist(ai[[name]]))
+              if (!length(v)) return(NULL)
+              tags$div(style = "margin-bottom:6px;",
+                tags$span(style = "color:#777; font-size:12px;", paste0(label, ": ")),
+                lapply(v, function(t) tags$span(class = cls, t)))
+            }
+            return(tags$div(style = "margin-bottom:10px;",
+              if (!is.null(ai$resumen) && nzchar(as.character(ai$resumen)))
+                tags$p(style = "font-size:13px; font-style:italic; margin:4px 0 8px;",
+                       as.character(ai$resumen)),
+              lvl("especifico", "Específico", "tema-chip"),
+              lvl("medio",     "Subárea",    "tema-chip tema-mid"),
+              lvl("amplio",    "Área",       "tema-chip tema-broad")))
+          }
+          # No tags published yet: fall back to terms lifted from titles.
+          tm <- topics()[[k]]
           if (is.null(tm) || !length(tm)) return(NULL)
-          tags$div(
-            style = "margin-bottom:10px;",
+          tags$div(style = "margin-bottom:10px;",
             tags$div(style = "color:#777; font-size:12px; margin-bottom:4px;",
                      sprintf("Temas (%d-%d), por distintividad:", yr()[1], yr()[2])),
-            lapply(tm, function(t) tags$span(class = "tema-chip", t))
-          )
+            lapply(tm, function(t) tags$span(class = "tema-chip", t)))
         }),
         tags$p(style = "color:#777; font-size:12px; margin-bottom:8px;",
                if (x$total == 0) "Sin productos registrados en CvLAC."

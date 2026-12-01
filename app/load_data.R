@@ -57,6 +57,14 @@ load_margaret <- function() {
   )
 }
 
+# Produced by etl/tag_topics.R. Optional on purpose: the dashboard predates it
+# and still works without it, falling back to terms pulled from titles.
+load_topics <- function() {
+  tryCatch(fetch_artifact("topics.json",
+                          function(p) jsonlite::fromJSON(p, simplifyVector = FALSE)),
+           error = function(e) NULL)
+}
+
 load_health <- function() {
   fetch_artifact("run_health.csv",
                  function(p) utils::read.csv(p, stringsAsFactors = FALSE))
