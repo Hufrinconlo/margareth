@@ -1,0 +1,430 @@
+{
+  "generated_at": "2026-12-01T16:30:16Z",
+  "model": "claude-opus-5-5",
+  "n": 55,
+  "tags": {
+    "ALEX ARBEY LOPERA SEPULVEDA": {
+      "especifico": ["fosfato tricalcico", "tricalcium phosphate", "andamios de pla", "pla scaffolds", "nanoparticulas de tio2 dopadas con plata", "ag-doped tio2 nanoparticles", "nanoparticulas de fosfato de calcio", "calcium phosphate nanoparticles", "sintesis por combustion en solucion", "solution combustion synthesis", "impresion 3d", "3d printing", "aguacate hass", "hass avocado", "wollastonita", "wollastonite", "propoleo", "propolis", "hematita", "hematite"],
+      "medio": ["biomateriales", "biomaterials", "regeneracion osea", "bone regeneration", "nanomateriales", "nanomaterials", "manufactura aditiva", "additive manufacturing", "poscosecha", "postharvest"],
+      "amplio": ["ciencia de materiales", "materials science", "ingenieria biomedica", "biomedical engineering"],
+      "resumen": "Sintetiza biomateriales ceramicos y nanoparticulas, como fosfatos de calcio y tio2 dopado con plata, para andamios impresos en 3d de regeneracion osea y dental y para aplicaciones antimicrobianas y poscosecha en aguacate.",
+      "hash": "4f1ac186c60cdd08"
+    },
+    "ALLISON GERALDINE ROJAS CORREAL": {
+      "especifico": ["triple frontera colombia brasil peru", "colombia brazil peru triple border", "pueblos indigenas", "indigenous peoples", "sistema urbano transfronterizo", "cross-border urban system", "amazonia", "amazon", "abastecimiento alimentario urbano", "urban food supply"],
+      "medio": ["estudios de frontera", "border studies", "estudios urbanos", "urban studies", "antropologia amazonica", "amazonian anthropology"],
+      "amplio": ["ciencias sociales", "social sciences", "geografia", "geography"],
+      "resumen": "Estudia las practicas, flujos e intercambios urbanos y el papel de los pueblos indigenas en la triple frontera amazonica entre Colombia, Brasil y Peru.",
+      "hash": "1f72034153bca991"
+    },
+    "ANA MARIA ORTIZ MORENO": {
+      "especifico": ["afectos", "affects", "identidad", "identity", "memoria patrimonial", "heritage memory"],
+      "medio": ["patrimonio cultural", "cultural heritage", "estudios de memoria", "memory studies"],
+      "amplio": ["ciencias sociales", "social sciences"],
+      "resumen": "Reflexiona sobre los afectos vinculados a la identidad y la memoria patrimonial.",
+      "hash": "477862e7be951faa"
+    },
+    "ANGEL ANTONIO BARBOSA ESPITIA": {
+      "especifico": ["mioceno", "miocene", "via maritima centroamericana", "central american seaway", "arco de panama", "panama arc", "placa suramericana", "south american plate"],
+      "medio": ["tectonica", "tectonics", "paleogeografia", "paleogeography"],
+      "amplio": ["geologia", "geology", "ciencias de la tierra", "earth sciences"],
+      "resumen": "Estudia el cierre mioceno de la via maritima centroamericana entre el arco de panama y la placa suramericana.",
+      "hash": "169a0fda853f507c"
+    },
+    "BRAYAN JAVIER ANAYA MEZA": {
+      "especifico": ["impresion 3d", "3d printing", "microfluidica", "microfluidics", "secado por aspersion", "spray drying", "micromezcladores", "micromixers", "microparticulas", "microparticles", "leishmaniasis cutanea", "cutaneous leishmaniasis", "infecciones periprotesicas", "periprosthetic joint infections", "melatonina", "melatonin", "azitromicina", "azithromycin", "polen de abeja", "bee pollen"],
+      "medio": ["sistemas de liberacion de farmacos", "drug delivery systems", "tecnologia farmaceutica", "pharmaceutical technology", "nanomedicina", "nanomedicine", "medicina personalizada", "personalized medicine", "estabilidad de medicamentos", "drug stability"],
+      "amplio": ["ciencias farmaceuticas", "pharmaceutical sciences", "biotecnologia", "biotechnology"],
+      "resumen": "Desarrolla sistemas de liberacion de farmacos mediante impresion 3d, microfluidica y secado por aspersion para infecciones, enfermedades de la piel y medicina personalizada.",
+      "hash": "3c166eda1b510cda"
+    },
+    "CAMILO ANDRES USECHE LOPEZ": {
+      "especifico": ["amazonia", "amazon", "bosque tropical amazonico", "amazon rainforest", "fronteras", "borders", "ciudad fronteriza", "border city", "centro y periferia", "center and periphery", "demetrio salamanca torres", "heterotopia", "las amazonas", "amazons myth", "justicia transicional", "transitional justice", "el naya", "naya region", "union patriotica", "patriotic union", "prensa", "press", "el tiempo", "el espectador", "musica", "music"],
+      "medio": ["estudios de frontera", "border studies", "historia ambiental", "environmental history", "geografia historica", "historical geography", "memoria social", "social memory", "derechos humanos", "human rights"],
+      "amplio": ["historia", "history", "ciencias sociales", "social sciences"],
+      "resumen": "Investiga la construccion historica de la amazonia colombiana como frontera y confin nacional, junto con la memoria social, la violencia politica y la justicia transicional en colombia.",
+      "hash": "6c7ec72c36b62670"
+    },
+    "CAMILO MONGUA CALDERON": {
+      "especifico": ["tucanos occidentales", "western tucanoans", "rio putumayo", "putumayo river", "caqueta", "misioneros jesuitas", "jesuit missionaries", "conflicto colombo peruano", "colombian-peruvian war", "comisaria especial del caqueta", "special commissariat of caqueta", "coreguaje", "resguardo getucha", "getucha indigenous reserve", "fuentes documentales", "documentary sources", "participacion politica juvenil", "youth political participation"],
+      "medio": ["etnohistoria", "ethnohistory", "historia indigena", "indigenous history", "historia regional", "regional history", "historia de la amazonia", "amazonian history", "fronteras y territorio", "borders and territory"],
+      "amplio": ["historia", "history", "antropologia", "anthropology"],
+      "resumen": "Investiga la etnohistoria y la historia regional del Caqueta y el Putumayo, con enfasis en pueblos indigenas, misiones religiosas, fronteras y presencia del estado.",
+      "hash": "532187dd391c50d6"
+    },
+    "CARLOS GILBERTO ZARATE BOTIA": {
+      "especifico": ["frontera amazonica", "amazonian border", "leticia", "tabatinga", "santa rosa", "ciudades pares", "paired cities", "pueblos indigenas", "indigenous peoples", "ticuna", "putumayo", "caqueta", "extractivismo", "extractivism", "integracion fronteriza", "border integration"],
+      "medio": ["estudios fronterizos", "border studies", "historia regional", "regional history", "territorialidad", "territoriality", "conflictos socioambientales", "socio-environmental conflicts", "estudios urbanos", "urban studies"],
+      "amplio": ["historia", "history", "geografia humana", "human geography", "ciencias sociales", "social sciences"],
+      "resumen": "Estudia la historia, la configuracion territorial y las dinamicas sociales, indigenas, urbanas y ambientales de la frontera amazonica entre Colombia, Brasil y Peru.",
+      "hash": "99b0a808621e496e"
+    },
+    "CLAUDIA MARCELA ARENAS GOMEZ": {
+      "especifico": ["sall4", "sall4", "regeneracion de extremidades", "limb regeneration", "genes de patron", "patterning genes", "microbiota intestinal", "gut microbiota", "uva isabella", "isabella grape", "vitis labrusca", "vitis labrusca", "adenocarcinoma de colon", "colon adenocarcinoma", "probioticos", "probiotics", "adhesion bacteriana", "bacterial adhesion"],
+      "medio": ["biologia del desarrollo", "developmental biology", "biologia de la regeneracion", "regeneration biology", "quimioprevencion del cancer", "cancer chemoprevention", "homeostasis intestinal", "gut homeostasis", "microbiologia intestinal", "gut microbiology"],
+      "amplio": ["biologia", "biology", "ciencias biomedicas", "biomedical sciences"],
+      "resumen": "Estudia la regeneracion de tejidos y extremidades, la microbiota intestinal y el potencial quimiopreventivo de extractos de uva y probioticos en celulas de cancer de colon.",
+      "hash": "a262a2c726e2baa7"
+    },
+    "CLAUDIA PATRICIA MEJIA VILLAGRAN": {
+      "especifico": ["recubrimientos de zrn-ag", "zrn-ag coatings", "nitruro de circonio", "zirconium nitride", "pulverizacion catodica con magnetron", "magnetron sputtering", "comportamiento electroquimico", "electrochemical behavior", "propiedades opticas", "optical properties"],
+      "medio": ["peliculas delgadas", "thin films", "ingenieria de superficies", "surface engineering"],
+      "amplio": ["ciencia de materiales", "materials science"],
+      "resumen": "Estudia el comportamiento electroquimico y optico de recubrimientos de zrn-ag depositados por pulverizacion catodica con magnetron.",
+      "hash": "84249603362faef9"
+    },
+    "CLAUDIA PATRICIA MOSQUERA ROSERO": {
+      "especifico": ["afrocolombianos", "afro-colombians", "acciones afirmativas", "affirmative action", "racismo", "racism", "discriminacion racial", "racial discrimination", "desplazamiento forzado", "forced displacement", "ciudadania diferenciada", "differentiated citizenship", "enfoque diferencial", "differential approach", "reparacion colectiva", "collective reparation", "atencion psicosocial", "psychosocial care", "memorias de la esclavitud", "memories of slavery", "san basilio de palenque", "san basilio de palenque"],
+      "medio": ["estudios afrocolombianos", "afro-colombian studies", "intervencion social", "social intervention", "conflicto armado y victimas", "armed conflict and victims", "politicas publicas sociales", "social public policy", "estudios de familia", "family studies"],
+      "amplio": ["trabajo social", "social work", "ciencias sociales", "social sciences"],
+      "resumen": "Investiga el racismo, las acciones afirmativas, la ciudadania diferenciada y la intervencion social con poblacion afrocolombiana desplazada por el conflicto armado, desde el trabajo social y los estudios de familia.",
+      "hash": "1cbdebfa9030a87d"
+    },
+    "CLEMENT ROUX": {
+      "especifico": ["farc-ep", "casa de la paz", "paro nacional de 2021", "national strike 2021", "bogota", "mujeres combatientes", "women combatants", "propaganda insurgente", "insurgent propaganda", "musica de resistencia", "protest music", "historia de vida", "life history", "formacion guerrillera", "guerrilla education"],
+      "medio": ["conflicto armado colombiano", "colombian armed conflict", "posacuerdo", "post-peace agreement", "estudios musicales", "music studies", "movimientos sociales", "social movements", "estudios de genero", "gender studies"],
+      "amplio": ["ciencias sociales", "social sciences", "historia", "history"],
+      "resumen": "Estudia las practicas musicales, la propaganda y los procesos de formacion de las farc-ep, asi como la musica de resistencia en el posacuerdo y el paro nacional de 2021 en colombia.",
+      "hash": "661507a07943ce0c"
+    },
+    "DANIEL CAMILO BLANCO GALAN": {
+      "especifico": ["modelos de lenguaje grande", "large language models", "estrategias de marketing", "marketing strategies", "revision sistematica", "systematic review", "optimizacion", "optimization"],
+      "medio": ["inteligencia artificial", "artificial intelligence", "marketing", "procesamiento de lenguaje natural", "natural language processing"],
+      "amplio": ["ciencias de la computacion", "computer science", "administracion de empresas", "business administration"],
+      "resumen": "Revisa sistematicamente el uso de modelos de lenguaje grande para optimizar estrategias de marketing.",
+      "hash": "95f12948f923842e"
+    },
+    "DAYANA PORTILLO IZQUIERDO": {
+      "especifico": ["plectranthus amboinicus", "extraccion asistida por ultrasonido", "ultrasound-assisted extraction", "secado", "drying", "tamano de particula", "particle size", "compuestos extraibles", "extractable constituents", "hojas", "leaves"],
+      "medio": ["extraccion solido-liquido", "solid-liquid extraction", "productos naturales", "natural products"],
+      "amplio": ["ingenieria quimica", "chemical engineering"],
+      "resumen": "Estudia como el secado previo y el tamano de particula afectan la extraccion asistida por ultrasonido de compuestos de hojas de plectranthus amboinicus.",
+      "hash": "906d31a24b9d682f"
+    },
+    "DIEGO CAMILO DURAN GARCIA": {
+      "especifico": ["plectranthus amboinicus", "extraccion asistida por ultrasonido", "ultrasound-assisted extraction", "aceites esenciales", "essential oils", "mango", "mangifera indica", "colletotrichum", "microorganismos endofitos", "endophytic microorganisms", "colorantes naturales", "natural dyes", "disolventes naturales", "natural solvents"],
+      "medio": ["extraccion de productos naturales", "natural product extraction", "control biologico", "biological control", "fitopatologia", "plant pathology", "bioprospeccion", "bioprospecting"],
+      "amplio": ["quimica", "chemistry", "ciencias agricolas", "agricultural sciences"],
+      "resumen": "Investiga la extraccion de compuestos y aceites esenciales de plantas colombianas para el control biologico de enfermedades del mango y la obtencion de colorantes naturales.",
+      "hash": "3181e53b8415b94b"
+    },
+    "DIEGO FELIPE TIRADO ARMESTO": {
+      "especifico": ["extraccion asistida por ultrasonido", "ultrasound-assisted extraction", "extraccion supercritica", "supercritical fluid extraction", "polen de abeja", "bee pollen", "uchuva", "goldenberry", "residuos de mango", "mango waste", "residuos de pina", "pineapple residues", "nanofibras de celulosa", "cellulose nanofibers", "hidrogeles", "hydrogels", "compuestos fenolicos", "phenolic compounds", "secado por aspersion", "spray drying"],
+      "medio": ["valorizacion de residuos agroindustriales", "agro-industrial waste valorization", "tecnologia de alimentos", "food technology", "compuestos bioactivos", "bioactive compounds", "tecnologia farmaceutica", "pharmaceutical technology", "inactivacion microbiana", "microbial inactivation"],
+      "amplio": ["ingenieria quimica", "chemical engineering", "ciencia de alimentos", "food science", "ciencias farmaceuticas", "pharmaceutical sciences"],
+      "resumen": "Desarrolla procesos de extraccion con ultrasonido y fluidos supercriticos para valorizar residuos agroindustriales, inactivar microorganismos y formular sistemas farmaceuticos.",
+      "hash": "1b27de238841ec8c"
+    },
+    "DIEGO MAURICIO CABRERA AMAYA": {
+      "especifico": ["plantas vasculares", "vascular plants", "sabanas inundables", "flooded savannas", "bosques riberenos", "riparian forests", "rio pauto", "pauto river", "bolitoglossa pandi", "salamandras", "salamanders", "humedal el salitre", "el salitre wetland", "rasgos funcionales", "functional traits", "plantas lenosas", "woody plants", "areas verdes urbanas", "urban green areas", "indicadores de salud ecosistemica", "ecosystem health indicators"],
+      "medio": ["ecologia de la vegetacion", "vegetation ecology", "floristica", "floristics", "conservacion de la biodiversidad", "biodiversity conservation", "ecologia de humedales", "wetland ecology", "herpetologia", "herpetology"],
+      "amplio": ["ecologia", "ecology", "botanica", "botany", "biologia", "biology"],
+      "resumen": "Estudia la riqueza floristica, estructura de la vegetacion, rasgos funcionales y salud ecosistemica de sabanas inundables de la orinoquia y humedales de bogota, ademas de la conservacion de salamandras amenazadas.",
+      "hash": "8002f6c2ebf6e288"
+    },
+    "DUVERNEY DE JESUS CHAVERRA RODRIGUEZ": {
+      "especifico": ["crispr-cas9", "ixodes scapularis", "diaphorina citri", "aedes aegypti", "aedes albopictus", "remot control", "proteinas del fluido seminal", "seminal fluid proteins", "microbiota del tracto reproductivo", "reproductive tract microbiota", "enfermedad de chagas", "chagas disease", "edicion genica", "gene editing"],
+      "medio": ["entomologia molecular", "molecular entomology", "control genetico de vectores", "genetic vector control", "biologia reproductiva de insectos", "insect reproductive biology", "vectores de enfermedades", "disease vectors"],
+      "amplio": ["biotecnologia", "biotechnology", "entomologia", "entomology", "biologia molecular", "molecular biology"],
+      "resumen": "Trabaja en edicion genetica con crispr-cas9 y en la biologia reproductiva y microbiota de insectos y garrapatas vectores de enfermedades.",
+      "hash": "a35b4792bbab06af"
+    },
+    "EDGAR ANDRES LONDONO NINO": {
+      "especifico": ["misak", "pueblo misak", "misak people", "patrimonio", "heritage", "concepcion del tiempo", "conception of time"],
+      "medio": ["estudios del patrimonio", "heritage studies", "pueblos indigenas", "indigenous peoples"],
+      "amplio": ["antropologia", "anthropology"],
+      "resumen": "Investiga la relacion con el patrimonio a partir de la concepcion del tiempo del pueblo indigena misak.",
+      "hash": "df94beb78f121474"
+    },
+    "FABIO FERNANDO VALLEJO BASTIDAS": {
+      "especifico": ["recubrimientos de aluminio-bronce", "aluminum-bronze coatings", "proyeccion termica", "thermal spraying", "tratamiento termico", "heat treatment", "recubrimientos de zrsin", "zrsin coatings", "recubrimientos nanoestructurados de alcrtin", "alcrtin nanostructured coatings", "peliculas delgadas de ti-al-cr-n", "ti-al-cr-n thin films", "pulverizacion catodica con magnetron", "magnetron sputtering", "nanolitografia 3d con tinta lipidica", "3d lipid ink nanolithography"],
+      "medio": ["recubrimientos duros", "hard coatings", "peliculas delgadas", "thin films", "ingenieria de superficies", "surface engineering", "tribologia", "tribology", "nanofabricacion", "nanofabrication"],
+      "amplio": ["ciencia de materiales", "materials science", "ingenieria de materiales", "materials engineering"],
+      "resumen": "Deposita y caracteriza recubrimientos y peliculas delgadas de nitruros y aleaciones por sputtering y proyeccion termica, estudiando sus propiedades mecanicas, opticas, electricas y tribologicas.",
+      "hash": "f1db1e0fed625574"
+    },
+    "FLOR ANGELA BRAVO SANCHEZ": {
+      "especifico": ["estrategias de instruccion basadas en investigacion", "research-based instructional strategies", "dinamica de sistemas", "system dynamics", "motivacion docente", "faculty motivation", "chatbots", "inteligencia artificial", "artificial intelligence", "sistemas multiagente", "multi-agent systems", "robotica educativa", "educational robotics"],
+      "medio": ["educacion en ingenieria", "engineering education", "innovacion pedagogica", "instructional change", "tecnologia educativa", "educational technology"],
+      "amplio": ["educacion", "education", "ingenieria", "engineering"],
+      "resumen": "Investiga la educacion en ingenieria, incluyendo la adopcion de estrategias de ensenanza basadas en investigacion, el impacto de los chatbots de IA en el aprendizaje y los sistemas multiagente en robotica educativa.",
+      "hash": "57508ae28a65e518"
+    },
+    "FRANCISCO JAVIER BURGOS FLOREZ": {
+      "especifico": ["biorreactores", "bioreactors", "cienciometria", "scientometrics", "revision cienciometrica", "scientometric review"],
+      "medio": ["bioprocesos", "bioprocesses", "biotecnologia medica", "medical biotechnology", "bibliometria", "bibliometrics"],
+      "amplio": ["biotecnologia", "biotechnology"],
+      "resumen": "Revisa cienciometricamente el uso de biorreactores en procesos medicos y biotecnologicos.",
+      "hash": "8de66f891873a845"
+    },
+    "GEOVANNA TAFURT GARCIA": {
+      "especifico": ["bursera simaruba", "azadirachta indica", "neem", "piperaceae", "piper", "theobroma cacao", "cacao", "cocoa", "aceites esenciales", "essential oils", "compuestos volatiles", "volatile compounds", "cadmio", "cadmium", "metales pesados", "heavy metals", "aguas residuales", "wastewater", "arroz", "rice", "rio cesar", "cesar river", "bosque seco tropical", "tropical dry forest"],
+      "medio": ["quimica de productos naturales", "natural products chemistry", "bioprospeccion", "bioprospecting", "plaguicidas botanicos", "botanical pesticides", "contaminacion ambiental", "environmental pollution", "actividad antioxidante", "antioxidant activity"],
+      "amplio": ["quimica", "chemistry", "ciencias ambientales", "environmental sciences", "agronomia", "agronomy"],
+      "resumen": "Estudia la composicion quimica y la actividad biologica de aceites esenciales de plantas del Caribe y los llanos colombianos, asi como la contaminacion por metales pesados en aguas y cultivos del Cesar.",
+      "hash": "e9212edb24d9ef56"
+    },
+    "GIOVAN FERNANDO GOMEZ GARCIA": {
+      "especifico": ["fannia", "fannia pusio", "fanniidae", "calliphoridae", "moscas azules", "blow flies", "sarcophaginae", "sarcophagidae", "anopheles", "virus de mosquitos", "mosquito viruses", "adn mitocondrial", "mitochondrial dna", "genoma mitocondrial", "mitochondrial genome", "extraccion de adn", "dna extraction", "morfometria geometrica", "geometric morphometrics", "colombia"],
+      "medio": ["entomologia forense", "forensic entomology", "entomologia medica", "medical entomology", "taxonomia molecular", "molecular taxonomy", "filogenia", "phylogenetics", "diversidad de vectores de malaria", "malaria vector diversity"],
+      "amplio": ["entomologia", "entomology", "biologia", "biology", "salud publica", "public health"],
+      "resumen": "Identifica y clasifica moscas de interes forense (fannia, califoridos, sarcofagidos) con marcadores moleculares y morfometria, y estudia la diversidad de mosquitos anopheles y sus virus en colombia.",
+      "hash": "e8535959f9a03f48"
+    },
+    "IBETH CRISTINA ROMERO CALDERON": {
+      "especifico": ["trypanosoma cruzi", "leishmania braziliensis", "leishmania major", "cisteina sintasa", "cysteine synthase", "acetato de lupeol", "lupeol acetate", "alfa-amirina", "alpha-amyrin", "terpenos", "terpenes", "elbasvir", "glecaprevir", "cribado computacional", "computational screening"],
+      "medio": ["parasitologia", "parasitology", "quimioterapia antiparasitaria", "antiparasitic drug discovery", "inhibicion enzimatica", "enzyme inhibition"],
+      "amplio": ["ciencias biomedicas", "biomedical sciences", "farmacologia", "pharmacology"],
+      "resumen": "Investiga compuestos naturales y farmacos reposicionados con actividad contra trypanosoma cruzi y leishmania, enfocandose en la enzima cisteina sintasa como blanco terapeutico.",
+      "hash": "860cf5bec8cf80c2"
+    },
+    "JAIME ANDRES PEREZ TABORDA": {
+      "especifico": ["nanoparticulas de oro", "gold nanoparticles", "ablacion laser pulsada en liquidos", "pulsed laser ablation in liquids", "anillos cuanticos", "quantum rings", "complejo molecular d2+", "d2+ molecular complex", "sensores de calidad del agua", "water quality sensors", "oxido de grafeno", "graphene oxide", "espectroscopia de fotoelectrones de rayos x", "x-ray photoelectron spectroscopy", "microscopia termica de barrido", "scanning thermal microscopy", "pvdf con nanoparticulas de zno", "pvdf with zno nanoparticles", "sintesis por combustion en solucion", "solution combustion synthesis", "coque metalurgico", "metallurgical coke"],
+      "medio": ["nanomateriales", "nanomaterials", "fisica de semiconductores", "semiconductor physics", "propiedades opticas y termicas", "optical and thermal properties", "instrumentacion de bajo costo", "low-cost instrumentation", "materiales para energia", "energy materials"],
+      "amplio": ["fisica", "physics", "ciencia de materiales", "materials science", "ingenieria", "engineering"],
+      "resumen": "Investiga la sintesis y caracterizacion de nanomateriales, el confinamiento cuantico en anillos semiconductores y el desarrollo de instrumentacion de bajo costo para el monitoreo de la calidad del agua.",
+      "hash": "ba63d298d1494238"
+    },
+    "JAIR ALEXANDER TELLEZ MENESES": {
+      "especifico": ["trypanosoma cruzi", "leishmania braziliensis", "leishmania major", "cisteina sintasa", "cysteine synthase", "lupeol acetato", "lupeol acetate", "alfa-amirina", "alpha-amyrin", "elbasvir", "glecaprevir", "anticuerpos igy", "igy antibodies", "crispr-cas9", "cribado computacional", "computational screening"],
+      "medio": ["parasitologia molecular", "molecular parasitology", "descubrimiento de farmacos", "drug discovery", "enfermedad de chagas y leishmaniasis", "chagas disease and leishmaniasis", "bioinformatica estructural", "structural bioinformatics"],
+      "amplio": ["biotecnologia", "biotechnology", "ciencias biomedicas", "biomedical sciences"],
+      "resumen": "Investiga compuestos e inhibidores enzimaticos contra Trypanosoma cruzi y Leishmania, combinando ensayos in vitro, cribado computacional y produccion de anticuerpos.",
+      "hash": "7086bb3ad959c4b8"
+    },
+    "JHON ALEXANDER INFANTE BETANCOUR": {
+      "especifico": ["bolitoglossa pandi", "salamandras", "salamanders", "polylepis", "ulex europaeus", "acidos grasos", "fatty acids", "compuestos fenolicos", "phenolic compounds", "lectinas", "lectins", "cromatografia de afinidad", "affinity chromatography", "ipomoea", "convolvulaceae", "plantas con flores", "flowering plants", "amazonia colombiana", "colombian amazon", "serrania de la macarena", "modelos de distribucion de especies", "species distribution modeling"],
+      "medio": ["botanica sistematica", "plant systematics", "floristica", "floristics", "biogeografia", "biogeography", "conservacion de la biodiversidad", "biodiversity conservation", "fitoquimica", "phytochemistry"],
+      "amplio": ["biologia", "biology", "ecologia", "ecology"],
+      "resumen": "Estudia la riqueza, el endemismo y la sistematica de las plantas con flores de la amazonia colombiana, con trabajos en convolvulaceae, en modelado de distribucion de especies amenazadas y en analisis fitoquimicos.",
+      "hash": "5f98c3d792856141"
+    },
+    "JORGE IVAN MONTES MONSALVE": {
+      "especifico": ["celulas solares", "solar cells", "capas de desplazamiento luminiscente", "luminescent down-shifting layers", "eficiencia energetica en edificios", "building energy efficiency", "consumo energetico universitario", "university energy consumption", "universidad nacional de colombia sede la paz", "national university of colombia la paz campus"],
+      "medio": ["energia solar fotovoltaica", "solar photovoltaics", "eficiencia energetica", "energy efficiency", "sostenibilidad energetica", "energy sustainability"],
+      "amplio": ["energia", "energy", "ingenieria", "engineering"],
+      "resumen": "Estudia el desempeno de celulas solares con capas de desplazamiento luminiscente y la mejora de la eficiencia energetica a partir del consumo de una sede universitaria.",
+      "hash": "a38133390945e131"
+    },
+    "JORGE MARIO APONTE MOTTA": {
+      "especifico": ["leticia", "tabatinga", "santa rosa", "triple frontera colombia brasil peru", "trapecio amazonico", "pueblos indigenas", "indigenous peoples", "pueblo yagua", "yagua people", "pueblo uwa", "uwa people", "cartografia historica", "historical cartography", "ciudades fronterizas", "border cities", "patagonia", "san andres y providencia", "putumayo sucumbios", "paradiplomacia", "paradiplomacy"],
+      "medio": ["estudios fronterizos", "border studies", "geografia urbana", "urban geography", "geografia historica", "historical geography", "integracion transfronteriza", "cross-border integration", "politicas de frontera", "border policies"],
+      "amplio": ["geografia", "geography", "ciencias sociales", "social sciences"],
+      "resumen": "estudia las fronteras amazonicas, las ciudades transfronterizas entre colombia, brasil y peru, y la cartografia historica en la construccion del territorio nacional.",
+      "hash": "8ea7bf8d0e66e202"
+    },
+    "JOSE EDGAR ALFONSO ORJUELA": {
+      "especifico": ["recubrimientos de zrsin", "zrsin coatings", "recubrimientos de alcrtin", "alcrtin coatings", "contenido de cobre", "copper content", "flujo de nitrogeno", "nitrogen flux", "pulverizacion catodica con magnetron", "magnetron sputtering", "recubrimientos nanoestructurados", "nanostructured coatings"],
+      "medio": ["peliculas delgadas", "thin films", "ingenieria de superficies", "surface engineering", "propiedades mecanicas y opticas", "mechanical and optical properties"],
+      "amplio": ["ciencia de materiales", "materials science"],
+      "resumen": "Deposita recubrimientos nitrurados nanoestructurados mediante pulverizacion catodica con magnetron y estudia su microestructura y sus propiedades mecanicas y opticas.",
+      "hash": "a286e4d24c7b35aa"
+    },
+    "JOSE FRANCISCO RUIZ MUNOZ": {
+      "especifico": ["radiacion solar", "solar radiation", "irradiancia solar global", "global solar irradiance", "datos satelitales", "satellite data", "mediciones in situ", "in situ measurements", "seguimiento de objetos en video", "video object tracking", "modelos de lenguaje grandes", "large language models", "monitoreo visual de cultivos", "visual crop monitoring", "transmision inalambrica", "wireless transmission"],
+      "medio": ["pronostico de recurso solar", "solar resource forecasting", "vision por computador", "computer vision", "inteligencia artificial", "artificial intelligence", "agricultura de precision", "precision agriculture"],
+      "amplio": ["ingenieria", "engineering", "ciencias de la computacion", "computer science", "energia", "energy"],
+      "resumen": "Aplica analisis de datos e inteligencia artificial a la estimacion y pronostico de radiacion solar en zonas tropicales, al seguimiento de objetos en video y al monitoreo de cultivos mediante imagenes.",
+      "hash": "2d52ab0bce36474a"
+    },
+    "JUAN GUILLERMO SAURITH MORENO": {
+      "especifico": ["modelos de lenguaje de gran tamano", "large language models", "estrategias de marketing", "marketing strategies", "optimizacion de marketing", "marketing optimization", "revision sistematica", "systematic review"],
+      "medio": ["inteligencia artificial", "artificial intelligence", "mercadeo", "marketing"],
+      "amplio": ["ciencias de la computacion", "computer science", "negocios", "business"],
+      "resumen": "Revisa sistematicamente el uso de modelos de lenguaje de gran tamano para optimizar estrategias de marketing.",
+      "hash": "95f12948f923842e"
+    },
+    "JUAN JAIRO VACA GONZALEZ": {
+      "especifico": ["remodelacion osea", "bone remodeling", "modelo de komarova", "komarova model", "crecimiento tumoral", "tumor growth", "distrofia muscular de duchenne", "duchenne muscular dystrophy", "distrofia muscular de becker", "becker muscular dystrophy", "placa de crecimiento", "growth plate", "condrocitos", "chondrocytes", "tomografia de coherencia optica", "optical coherence tomography", "hidrogeles de acido hialuronico y gelatina", "hyaluronic acid gelatin hydrogels", "cartilago hialino", "hyaline cartilage", "matriz dermica acelular", "acellular dermal matrix", "ulceras de pie diabetico", "diabetic foot ulcers", "agentes de aclaramiento optico", "optical clearing agents", "lavado quirurgico de manos", "surgical handwashing", "ensayos de bioluminiscencia", "bioluminescence assays"],
+      "medio": ["mecanobiologia", "mechanobiology", "modelado computacional", "computational modeling", "ingenieria de tejidos", "tissue engineering", "biomecanica", "biomechanics", "vigilancia epidemiologica", "epidemiological surveillance"],
+      "amplio": ["ingenieria biomedica", "biomedical engineering", "salud publica", "public health"],
+      "resumen": "Modela matematica y computacionalmente procesos biologicos como la remodelacion osea, el crecimiento tumoral y el comportamiento de la placa de crecimiento, con trabajos complementarios en biomateriales, distrofias musculares y salud ocupacional.",
+      "hash": "45c8c4fd9b928b28"
+    },
+    "JUAN PABLO HOYOS SANCHEZ": {
+      "especifico": ["generacion aumentada por recuperacion", "retrieval-augmented generation", "asistentes virtuales", "virtual assistants", "desercion estudiantil", "student dropout", "vehiculos autonomos", "autonomous vehicles", "glucosa en sangre", "blood glucose", "sistemas de recomendacion", "recommendation systems", "b-splines", "b-splines", "ausentismo a citas medicas", "no-show appointments", "imagenes radiologicas", "radiological images", "reduccion de ruido", "noise reduction"],
+      "medio": ["aprendizaje automatico", "machine learning", "procesamiento de imagenes", "image processing", "informatica en salud", "health informatics", "navegacion autonoma", "autonomous navigation", "cuantizacion probabilistica", "probabilistic quantization"],
+      "amplio": ["ciencias de la computacion", "computer science", "inteligencia artificial", "artificial intelligence"],
+      "resumen": "Aplica aprendizaje automatico e inteligencia artificial a prediccion en salud y educacion, sistemas de recomendacion, navegacion autonoma y reduccion de ruido en imagenes radiologicas.",
+      "hash": "64f0ab7ae2722a59"
+    },
+    "JUAN PABLO HURTADO GOMEZ": {
+      "especifico": ["bothrocophias", "viboras de foseta", "pitvipers", "serpientes", "snakes", "nuevas especies", "new species"],
+      "medio": ["herpetologia", "herpetology", "taxonomia", "taxonomy"],
+      "amplio": ["zoologia", "zoology", "biologia", "biology"],
+      "resumen": "Describe nuevas especies de viboras de foseta del genero bothrocophias.",
+      "hash": "1df742769ab4421c"
+    },
+    "LEONARDO VELASCO ESTRADA": {
+      "especifico": [
+        "oxidos de alta entropia",
+        "high entropy oxides",
+        "materiales de alta entropia",
+        "high entropy materials",
+        "peliculas delgadas",
+        "thin films",
+        "pulverizacion catodica con magnetron",
+        "magnetron sputtering",
+        "recubrimientos nitruros",
+        "nitride coatings",
+        "fronteras de grano",
+        "grain boundaries",
+        "nanomaclas",
+        "nanotwins",
+        "4d-stem",
+        "nanovidrios metalicos",
+        "metallic nanoglasses",
+        "baterias de litio",
+        "lithium batteries",
+        "oxidos de tierras raras",
+        "rare earth oxides"
+      ],
+      "medio": [
+        "ciencia de materiales",
+        "materials science",
+        "microestructura y deformacion",
+        "microstructure and deformation",
+        "almacenamiento de energia",
+        "energy storage",
+        "corrosion y recubrimientos",
+        "corrosion and coatings",
+        "propiedades magneticas",
+        "magnetic properties"
+      ],
+      "amplio": [
+        "ingenieria de materiales",
+        "materials engineering",
+        "fisica",
+        "physics"
+      ],
+      "resumen": "Investiga la sintesis y caracterizacion de oxidos y aleaciones de alta entropia, peliculas delgadas y recubrimientos por sputtering, y la dinamica de fronteras de grano en materiales nanocristalinos para aplicaciones energeticas, magneticas y anticorrosivas.",
+      "hash": "f865ef28e0cd340a"
+    },
+    "LUCIA EUFEMIA MENESES LUCUMI": {
+      "especifico": ["pedagogias para la paz", "peace pedagogies", "memorias", "memories", "relatos", "narratives", "sede la paz universidad nacional de colombia", "la paz campus national university of colombia"],
+      "medio": ["educacion para la paz", "peace education", "estudios de memoria", "memory studies", "educacion superior", "higher education"],
+      "amplio": ["educacion", "education", "ciencias sociales", "social sciences"],
+      "resumen": "Trabaja pedagogias para acompanar las memorias y construir paz a partir de relatos de la sede la paz de la universidad nacional de colombia.",
+      "hash": "7e8c88a749d7d2bd"
+    },
+    "LUIS ALONSO GOMEZ LEMOS": {
+      "especifico": ["corales", "corals", "poliquetos venenosos", "venomous polychaetes", "microplasticos", "microplastics", "macroinvertebrados bentonicos", "benthic macroinvertebrates", "aves acuaticas", "waterbirds", "cittarium pica", "caracol burgao", "west indian topshell", "cienaga grande de santa marta", "bahia de buenaventura", "buenaventura bay", "golfo de salamanca", "gulf of salamanca", "caribe colombiano", "colombian caribbean", "pacifico colombiano", "colombian pacific"],
+      "medio": ["ecologia marina", "marine ecology", "bentos", "benthos", "contaminacion marina", "marine pollution", "genetica de poblaciones", "population genetics", "acuicultura de repoblamiento", "restocking aquaculture"],
+      "amplio": ["biologia marina", "marine biology", "ciencias ambientales", "environmental sciences"],
+      "resumen": "Estudia la ecologia de comunidades bentonicas y costeras del Caribe y Pacifico colombiano, incluyendo contaminacion por microplasticos, recuperacion de corales, aves acuaticas y la genetica y repoblamiento del caracol burgao.",
+      "hash": "c4b4d0c3af9f4b97"
+    },
+    "LUIS CARLOS JIMENEZ REYES": {
+      "especifico": ["ciberespacio", "cyberspace", "educacion virtual", "virtual education", "hibridaciones", "hybridizations", "bogota"],
+      "medio": ["tecnologia educativa", "educational technology", "sociologia de la educacion", "sociology of education"],
+      "amplio": ["educacion", "education"],
+      "resumen": "Estudia el ciberespacio y los procesos de hibridacion en la produccion de la educacion virtual en Bogota.",
+      "hash": "222979971c67ef55"
+    },
+    "MARIA DEL PILAR TRUJILLO CABRERA": {
+      "especifico": ["region fronteriza brasil colombia peru", "brazil colombia peru border region", "amazonia", "amazon", "region transfronteriza", "cross-border region", "politicas de frontera", "border policies", "politicas ambientales", "environmental policies", "recursos naturales", "natural resources"],
+      "medio": ["estudios fronterizos", "border studies", "economia regional", "regional economics", "integracion regional", "regional integration"],
+      "amplio": ["ciencias sociales", "social sciences", "economia", "economics"],
+      "resumen": "Estudia la economia, las politicas ambientales y la integracion de politicas de frontera en la region transfronteriza amazonica de Brasil, Colombia y Peru.",
+      "hash": "9457c3117fb23423"
+    },
+    "MARTHA VIVIANA ZULUAGA ROJAS": {
+      "especifico": ["biorreactores", "bioreactors", "bibliometria", "bibliometrics", "cienciometria", "scientometrics", "scopus", "web of science", "python", "cacao fino de aroma", "fine flavor cocoa", "leche materna", "human breast milk", "diabetes gestacional", "gestational diabetes", "aguacate", "avocado", "guadua", "bambu", "bamboo"],
+      "medio": ["metabolomica", "metabolomics", "analisis bibliometrico", "bibliometric analysis", "perfiles sensoriales y volatiles", "sensory and volatile profiles", "impacto ambiental de cultivos", "environmental impact of crops", "productos naturales", "natural products"],
+      "amplio": ["quimica", "chemistry", "ciencias de la informacion", "information science", "ciencias ambientales", "environmental sciences"],
+      "resumen": "Investiga la metabolomica de cacao, guadua y leche materna, desarrolla herramientas de software para analisis bibliometrico y estudia el impacto ambiental del cultivo de aguacate en risaralda.",
+      "hash": "1c417d82d5eb2eee"
+    },
+    "NATALIA CASTELLANOS HERNANDEZ": {
+      "especifico": ["chlamydia trachomatis", "metodos diagnosticos", "diagnostic methods", "identificacion bacteriana", "bacterial identification"],
+      "medio": ["microbiologia clinica", "clinical microbiology", "diagnostico de laboratorio", "laboratory diagnosis", "infecciones de transmision sexual", "sexually transmitted infections"],
+      "amplio": ["microbiologia", "microbiology", "ciencias de la salud", "health sciences"],
+      "resumen": "Estudia los metodos diagnosticos para identificar chlamydia trachomatis.",
+      "hash": "997105e9209f9167"
+    },
+    "NICOLAS ALBERTO VICTORINO RAMIREZ": {
+      "especifico": ["mineria en territorios indigenas", "mining in indigenous territories", "amazonia colombiana", "colombian amazon", "bajo caqueta japura", "lower caqueta japura", "region transfronteriza trinacional", "trinational cross-border region", "politicas de frontera", "border policies", "pandemia", "pandemic", "brasil colombia peru", "brazil colombia peru"],
+      "medio": ["estudios fronterizos", "border studies", "transfronterizacion", "cross-border integration", "geografia regional", "regional geography", "territorio", "territory"],
+      "amplio": ["geografia", "geography", "ciencias sociales", "social sciences"],
+      "resumen": "Estudia las regiones transfronterizas de la Amazonia, las politicas de frontera entre Brasil, Colombia y Peru, y las dinamicas territoriales como la mineria en territorios indigenas.",
+      "hash": "a012c9ee728fb381"
+    },
+    "OLIVIER THOMAS KRAMSCH": {
+      "especifico": ["mar mediterraneo", "mediterranean sea", "puente del oyapock", "oyapock bridge", "amazonia", "amazon", "frontera mexico-estados unidos", "mexico-us border", "union europea", "european union"],
+      "medio": ["estudios de frontera", "border studies", "geopolitica", "geopolitics", "migracion", "migration"],
+      "amplio": ["geografia politica", "political geography", "ciencias sociales", "social sciences"],
+      "resumen": "Estudia las fronteras de Europa y America Latina, como el Mediterraneo, el Oyapock y Mexico-Estados Unidos, desde la geopolitica y la planificacion migratoria.",
+      "hash": "b30f4d0bd1b79e28"
+    },
+    "OSCAR EDWIN PIAMBA TULCAN": {
+      "especifico": ["recubrimientos de aluminio-bronce", "aluminum-bronze coatings", "proyeccion termica", "thermal spraying", "tratamiento termico", "heat treatment", "peliculas delgadas de ti-al-cr-n", "ti-al-cr-n thin films", "co-sputtering reactivo", "reactive co-sputtering", "concentracion de cromo", "chromium concentration"],
+      "medio": ["recubrimientos", "coatings", "tribologia", "tribology", "corrosion electroquimica", "electrochemical corrosion", "peliculas delgadas", "thin films"],
+      "amplio": ["ciencia de materiales", "materials science", "ingenieria de superficies", "surface engineering"],
+      "resumen": "Estudia recubrimientos de aluminio-bronce por proyeccion termica y peliculas delgadas de ti-al-cr-n por co-sputtering, evaluando sus propiedades electroquimicas, tribologicas, electricas y opticas.",
+      "hash": "bef1be335035fd4d"
+    },
+    "PATRICIA MARIN LUJAN": {
+      "especifico": ["emprendimiento femenino", "female entrepreneurship", "confiteria", "confectionery", "harina de yuca", "cassava flour", "productores rurales", "rural producers", "sector de belleza", "beauty industry", "reciclaje de latas de aluminio", "aluminum can recycling", "alto solimoes", "benjamin constant", "tabatinga", "leticia"],
+      "medio": ["emprendimiento", "entrepreneurship", "gestion administrativa", "business administration", "gestion de residuos", "waste management", "desarrollo regional amazonico", "amazonian regional development"],
+      "amplio": ["administracion", "management", "ciencias sociales", "social sciences"],
+      "resumen": "Estudia el emprendimiento femenino, la gestion administrativa de productores rurales y el reciclaje en municipios de la triple frontera amazonica entre Brasil y Colombia.",
+      "hash": "261ecdf3396b6d66"
+    },
+    "RICHARD RIOS PATINO": {
+      "especifico": ["cadena de suministro de citricos", "citrus supply chain", "cienaga de zapatosa", "zapatosa marsh", "covid-19", "angiografia coronaria por tomografia computarizada", "coronary computed tomography angiography", "reserva de flujo fraccional", "fractional flow reserve", "spect", "simulacion", "simulation", "valores faltantes", "missing values"],
+      "medio": ["gestion de cadenas de suministro", "supply chain management", "aprendizaje automatico", "machine learning", "sostenibilidad ambiental", "environmental sustainability", "cardiologia", "cardiology", "resiliencia", "resilience"],
+      "amplio": ["ingenieria industrial", "industrial engineering", "ciencias de la salud", "health sciences"],
+      "resumen": "Investiga la logistica, la resiliencia y la sostenibilidad de cadenas de suministro alimentarias en Colombia, y aplica aprendizaje automatico a la prediccion de riesgo cardiaco.",
+      "hash": "43ffcb8ddd79d47a"
+    },
+    "RUBY ESTHER LEON DIAZ": {
+      "especifico": ["afrocolombianos", "afro-colombians", "raizales", "raizal people", "palenqueros", "palenquero people", "acciones afirmativas", "affirmative action", "racismo institucional", "institutional racism", "comunidades indigenas del trapecio amazonico", "indigenous communities of the amazon trapeze", "policia nacional de colombia", "colombian national police", "escuela de cadetes general santander", "general santander police cadet school", "trabajo social en brasil", "social work in brazil", "seguridad ciudadana en bogota", "citizen security in bogota"],
+      "medio": ["trabajo social intercultural", "intercultural social work", "estudios etnico-raciales", "ethnic and racial studies", "politicas publicas diferenciales", "differential public policy", "formacion policial", "police training", "seguridad ciudadana", "citizen security"],
+      "amplio": ["trabajo social", "social work", "ciencias sociales", "social sciences", "educacion", "education"],
+      "resumen": "Investiga el racismo, las acciones afirmativas y la intervencion social diferencial con poblaciones negras afrocolombianas e indigenas en Colombia y Brasil, y orienta trabajos sobre formacion policial y seguridad ciudadana.",
+      "hash": "7432c27bfcde6a59"
+    },
+    "SAIRI TATIANA PINEROS": {
+      "especifico": ["covid-19", "informalidad", "informality", "prestadores de servicios turisticos", "tourism service providers", "cundinamarca", "antioquia", "ecoturismo", "ecotourism", "turismo arqueologico", "archaeological tourism", "ciudad perdida", "lost city", "acuerdo de paz", "peace agreement", "reincorporacion", "reintegration"],
+      "medio": ["sostenibilidad turistica", "tourism sustainability", "construccion de paz", "peacebuilding", "estudios territoriales", "territorial studies", "crisis del turismo", "tourism crisis"],
+      "amplio": ["turismo", "tourism", "ciencias sociales", "social sciences"],
+      "resumen": "Investiga el turismo en colombia, su sostenibilidad, los efectos del covid-19 en los prestadores de servicios y el turismo como herramienta de construccion de paz y patrimonio arqueologico.",
+      "hash": "6f606974d11d2f5c"
+    },
+    "SEBASTIAN ROBLEDO GIRALDO": {
+      "especifico": ["tree of science", "bibfusion", "tosr", "scopus", "web of science", "factorizacion tensorial no negativa", "nonnegative tensor factorization", "modelado de temas", "topic modeling", "procesamiento de lenguaje natural", "natural language processing", "marketing emprendedor", "entrepreneurial marketing", "fuerza de los lazos", "tie strength", "capacidades de red", "network capabilities", "marketing multinivel", "multilevel marketing", "boca a boca", "word of mouth"],
+      "medio": ["bibliometria", "bibliometrics", "cienciometria", "scientometrics", "mineria de textos", "text mining", "emprendimiento", "entrepreneurship", "internacionalizacion de emprendimientos", "venture internationalization"],
+      "amplio": ["ciencias de la informacion", "information science", "administracion", "management", "mercadeo", "marketing"],
+      "resumen": "Desarrolla herramientas y analisis bibliometricos y cienciometricos, como tree of science y procesamiento de lenguaje natural, y estudia el marketing emprendedor, las redes y la internacionalizacion de emprendimientos.",
+      "hash": "9efade72f72e1a20"
+    },
+    "SERGIO DANIEL CUBIDES CUBILLOS": {
+      "especifico": ["bothrocophias", "bothrops atrox", "viboras de foseta", "pitvipers", "nuevas especies", "new species", "partenogenesis facultativa", "facultative parthenogenesis"],
+      "medio": ["herpetologia", "herpetology", "taxonomia", "taxonomy", "biologia reproductiva", "reproductive biology"],
+      "amplio": ["biologia", "biology", "zoologia", "zoology"],
+      "resumen": "Estudia la taxonomia y la biologia reproductiva de viboras de foseta neotropicales, incluyendo la descripcion de nuevas especies y la partenogenesis facultativa.",
+      "hash": "1cdb7e2d4e345875"
+    },
+    "SIMON ULLOA RENGIFO": {
+      "especifico": ["paramo del almorzadero", "almorzadero paramo", "santander colombia", "santander, colombia", "animales ferales", "feral animals", "imaginarios colectivos", "collective imaginaries", "conflicto humano-animal", "human-animal conflict"],
+      "medio": ["relaciones humano-animal", "human-animal relations", "conservacion de paramos", "paramo conservation", "etnoecologia", "ethnoecology"],
+      "amplio": ["ciencias sociales", "social sciences", "ecologia", "ecology"],
+      "resumen": "Estudia los imaginarios colectivos y el conflicto entre comunidades humanas y animales ferales en el paramo del almorzadero, santander.",
+      "hash": "595bf2ca65cbcc52"
+    },
+    "TEDDY GERMAN ANGARITA SIERRA": {
+      "especifico": ["serpientes", "snakes", "xenodon", "ninia", "micrurus", "bothrocophias", "atractus", "veneno de serpiente", "snake venom", "accidente ofidico", "snakebite", "anfibios", "amphibians", "reptiles", "bolitoglossa pandi", "rhinella granulosa", "craugastor", "amphisbaena", "morfologia hemipeneana", "hemipenial morphology", "sabanas inundables", "flooded savannas", "palma africana", "oil palm", "casanare", "rio magdalena", "magdalena river", "humedales", "wetlands", "metilmercurio", "methylmercury"],
+      "medio": ["herpetologia", "herpetology", "taxonomia", "taxonomy", "conservacion de la biodiversidad", "biodiversity conservation", "gestion ambiental", "environmental management", "recursos hidricos", "water resources"],
+      "amplio": ["biologia", "biology", "ciencias ambientales", "environmental sciences"],
+      "resumen": "Investiga la taxonomia, distribucion, historia natural y conservacion de serpientes y anfibios de Colombia, y realiza estudios de gestion ambiental e hidrica.",
+      "hash": "3943b4d2b6ff2571"
+    },
+    "YESICA SIDNEY DURANGO MANRIQUE": {
+      "especifico": ["fannia", "fannia pusio", "fanniidae", "sarcophaginae", "sarcophagidae", "calyptratae", "genoma mitocondrial", "mitochondrial genome", "extraccion de adn", "dna extraction", "trampas cebadas con carrona", "carrion-baited traps", "colombia"],
+      "medio": ["entomologia forense", "forensic entomology", "sistematica molecular", "molecular systematics", "taxonomia de diptera", "diptera taxonomy"],
+      "amplio": ["entomologia", "entomology", "biologia", "biology"],
+      "resumen": "Estudia la diferenciacion molecular, filogenia y distribucion de moscas de interes medico-legal (fanniidae y sarcophagidae) en colombia.",
+      "hash": "8e6bd831161c144a"
+    }
+  }
+}
