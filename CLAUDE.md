@@ -92,6 +92,33 @@ shinyapps.io serves a frozen bundle: pushing to GitHub changes nothing there,
 only a redeploy does. Data is different — the running app reads the `data`
 branch at runtime, so a new ETL artifact appears with no redeploy.
 
+## Topic tags — MANUAL ONLY, deliberately
+etl/tag_topics.R tags each researcher with bilingual topics via the Claude API
+and writes output/topics.json, which is published to the `data` branch and read
+at runtime like the rest of the artifact. The app falls back to terms extracted
+from titles whenever that file is absent, so nothing breaks without it.
+
+**Do NOT add this to .github/workflows/etl.yml.** Decided 2026-12-01: it spends
+real money on Hugo's own API account and a weekly cron would drain it quietly
+for little gain, since tags only change when someone publishes. It is run by
+hand when the tags are worth refreshing. Leave the cron alone.
+
+To re-run (needs a key; keep it out of the repo):
+
+    docker run --rm --env-file ~/.config/anthropic/env -e OUT_DIR=/work/output \
+      -v "$PWD":/work -w /work --user 1000:1000 \
+      ghcr.io/hufrinconlo/margaret-etl:latest Rscript etl/tag_topics.R
+
+Costs ~$0.01 per researcher on Claude Opus 5.5 — $0.61 for all 55 on
+2026-12-01. Re-runs are near free: each researcher's title set is hashed and
+unchanged ones are copied forward. TAG_LIMIT and TAG_ONLY bound a run while
+testing; TAG_MODEL switches model. Opus 5 is NOT cheaper than Opus 5.5
+($5/$25 vs $4/$20) — go to Sonnet or Haiku if cost ever matters.
+
+The tags are model-generated and unreviewed. They describe real people, so a
+wrong tag is a wrong claim about someone's work; worth an eyeball after a
+re-run.
+
 ## Open items
 - Parked: OECD `Áreas de actuación` from CvLAC row 16 (cache HTML in the
   GET shim, parse offline); service portfolio taxonomy
